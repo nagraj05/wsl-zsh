@@ -1,0 +1,31 @@
+TERMINAL CHEAT SHEET (WSL + ZSH)
+
+— BASIC NAVIGATION — pwd - Show current directory ls -la - List files
+(including hidden) cd dir - Enter directory cd .. - Go back one
+directory
+
+— FILE OPERATIONS — touch file.txt - Create file mkdir folder - Create
+folder rm file.txt - Delete file rm -rf folder - Delete folder (force)
+cp a.txt b.txt - Copy file mv a.txt b.txt - Rename/move file
+
+— SEARCH & FILTER — grep “text” file.txt - Search text in file grep -r
+“text” . - Search recursively find . -name “*.js” - Find files by name
+
+— PIPES — cat file.txt | grep error - Filter output
+
+— ANALYSIS — sort file.txt uniq file.txt wc -l file.txt - Count lines
+
+— PROCESS — ps aux kill -9 top
+
+— NETWORK — curl https://example.com ping google.com
+
+— ZSH / SYSTEM — source ~/.zshrc - Reload config chsh -s $(which zsh) -
+Set zsh default bash - Switch to bash zsh - Switch to zsh
+
+— ALIASES — alias ls=“eza –icons” alias ll=“eza -lah –icons” alias
+cat=“batcat” alias grep=“grep –color=auto”
+
+— SHORTCUTS — Ctrl + R - Search history Ctrl + A - Start of line Ctrl +
+E - End of line Ctrl + L - Clear screen
+
+— POWER COMMANDS — find . | fzf history | grep git grep -r “TODO” .

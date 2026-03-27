@@ -1,0 +1,103 @@
+ZSH + WSL TERMINAL SETUP & COMMAND GUIDE
+
+======================== SETUP (WSL + ZSH) ========================
+
+wsl - Enter Linux (WSL) from Windows
+
+sudo apt update - Update package list
+
+sudo apt install zsh fzf bat eza - Install core tools
+
+chsh -s $(which zsh) - Set Zsh as default shell
+
+echo $SHELL - Check current shell
+
+======================== FIRST TIME ZSH SCREEN ========================
+
+0 - Create empty .zshrc and exit setup
+
+======================== INSTALL OH MY ZSH ========================
+
+sh -c “$(curl -fsSL
+https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)” -
+Install Oh My Zsh
+
+Y - Overwrite .zshrc when asked
+
+echo $ZSH - Verify installation
+
+======================== EDIT CONFIG FILES ========================
+
+nano ~/.zshrc - Open config file
+
+source ~/.zshrc - Apply changes
+
+======================== PLUGINS ========================
+
+git clone https://github.com/zsh-users/zsh-autosuggestions
+~/.oh-my-zsh/custom/plugins/zsh-autosuggestions
+
+git clone https://github.com/zsh-users/zsh-syntax-highlighting
+~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting
+
+plugins=(git zsh-autosuggestions zsh-syntax-highlighting) - Enable
+plugins
+
+======================== ALIASES ========================
+
+alias ls=“eza –icons” alias ll=“eza -lah –icons” alias cat=“batcat”
+alias grep=“grep –color=auto”
+
+alias ..=“cd ..” alias …=“cd ../..” alias cls=“clear” alias h=“history”
+
+======================== PROMPT CUSTOMIZATION ========================
+
+PROMPT=‘%n %~ $(git_prompt_info) ❯’ - Custom prompt (user + folder +
+git)
+
+======================== SWITCH SHELLS ========================
+
+bash - Switch to bash temporarily
+
+zsh - Switch to zsh temporarily
+
+chsh -s /bin/bash - Set bash as default
+
+chsh -s $(which zsh) - Set zsh as default
+
+======================== COMMON COMMANDS ========================
+
+pwd - Show current directory
+
+ls -la - List files
+
+cd folder - Enter folder
+
+cd .. - Go back
+
+======================== SEARCH & POWER ========================
+
+grep “text” file.txt - Search inside file
+
+grep -r “text” . - Search recursively
+
+find . -name “*.js” - Find files
+
+find . | fzf - Fuzzy search files
+
+history | grep git - Search command history
+
+======================== SHORTCUTS ========================
+
+Ctrl + R - Search history
+
+Ctrl + A - Start of line
+
+Ctrl + E - End of line
+
+Ctrl + L - Clear screen
+
+======================== MENTAL MODEL ========================
+
+grep = search find = locate files pipes (|) = chain commands nano = edit
+files source = apply changes
